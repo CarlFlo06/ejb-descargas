@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EJB SOLUTIONS · Descargas de soporte</title>
+<style>
+  :root{--nav:#132a45;--blue:#195691;--bg:#eff4f9;--green:#0d7159;--line:#d6e0ea;--text:#1d2733;--muted:#5b6b7c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{background:var(--nav);color:#fff;padding:18px 24px}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header b{font-size:18px;letter-spacing:.5px}
+  header span{color:#b9c8d8;font-size:14px}
+  .wrap{max-width:860px;margin:0 auto}
+  main{padding:28px 24px 48px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:20px}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:18px;margin:0 0 14px;color:var(--nav)}
+  p{margin:0 0 12px}
+  .muted{color:var(--muted);font-size:14px}
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .downloads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .dl{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:16px;transition:border-color .15s,box-shadow .15s}
+  .dl:hover,.dl:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,86,145,.15);outline:none}
+  .dl b{display:block;color:var(--blue);font-size:16px}
+  .dl small{color:var(--muted)}
+  code,.hash{font-family:Consolas,"Courier New",monospace;font-size:12px;word-break:break-all;color:var(--muted)}
+  .note{border-left:4px solid var(--green);background:#f1f8f5;padding:12px 14px;border-radius:0 6px 6px 0;font-size:14px}
+  a{color:var(--blue)}
+  #login{max-width:380px;margin:60px auto}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-size:16px}
+  input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,86,145,.15)}
+  input,button{font-family:inherit}
+  button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:6px;background:var(--blue);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+  button:hover{background:#13497c}
+  #error{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}
+  #contenido{display:none}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 32px}
+  @media (max-width:600px){.downloads{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>EJB SOLUTIONS</b><span>Descargas de soporte</span></div></header>
+
+<main class="wrap">
+  <section id="login" class="card" aria-labelledby="t-login">
+    <h2 id="t-login">Acceso del técnico</h2>
+    <form id="f-login" autocomplete="off">
+      <label for="clave">Clave de acceso</label>
+      <input id="clave" type="password" autofocus>
+      <button type="submit">Entrar</button>
+      <div id="error" role="alert"></div>
+    </form>
+  </section>
+
+  <div id="contenido">
+    <section class="card">
+      <h1>Instalación EJB en este equipo</h1>
+      <p class="muted">Motor Portable 1.6.0 · Solo para instalaciones hechas por el técnico de EJB SOLUTIONS.</p>
+      <ol class="steps">
+        <li><b>Descargue el motor</b> que corresponde a este Windows (abajo). Si no sabe cuál, use el de 32 bits.</li>
+        <li><b>Ábralo</b> y elija <b>“Sí = Descargar desde un enlace”</b>. Pegue el enlace del paquete que le dio el técnico.</li>
+        <li><b>Pegue la clave</b> del paquete cuando se la pida. La clave la da el técnico por otro medio; no está en esta página.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Motor Portable</h2>
+      <div class="downloads">
+        <a class="dl" href="MotorPortable_x64.exe" download>
+          <b>Windows 64 bits</b>
+          <small>MotorPortable_x64.exe · 582 KB</small>
+        </a>
+        <a class="dl" href="MotorPortable_x86.exe" download>
+          <b>Windows 32 bits</b>
+          <small>MotorPortable_x86.exe · 567 KB · sirve en cualquier Windows</small>
+        </a>
+      </div>
+      <p class="muted" style="margin-top:14px">¿32 o 64 bits? Tecla Windows + Pausa, o Configuración › Sistema › Acerca de › “Tipo de sistema”.</p>
+      <p class="muted">Si Windows muestra “Windows protegió su PC”, pulse <b>Más información › Ejecutar de todas formas</b>. El motor comprueba por sí mismo la firma y la integridad del paquete.</p>
+      <details>
+        <summary class="muted">Huellas SHA-256 de los motores</summary>
+        <p class="hash">x64: 2dc589d4258855c76326609761e251c1e5f76eb4c40bdaf0148631c3c8110087<br>x86: a8b540035d884922a3feefc67c88114aac6ad771728bef15032e19b8a4fffc85</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>SQL Server y SSMS</h2>
+      <p>No van dentro del paquete: se descargan de Microsoft con el internet de este equipo. En el motor, el botón de SQL o SSMS abre la página oficial y después le deja elegir el instalador descargado.</p>
+      <p><a href="https://www.microsoft.com/es-es/sql-server/sql-server-downloads" rel="noopener" target="_blank">Descargas oficiales de SQL Server</a> ·
+         <a href="https://learn.microsoft.com/es-es/sql/ssms/download-sql-server-management-studio-ssms" rel="noopener" target="_blank">Descarga oficial de SSMS</a></p>
+    </section>
+
+    <div class="note">Los paquetes están cifrados y firmados: sin la clave no se pueden abrir, y si alguien los modifica el motor los rechaza.</div>
+  </div>
+</main>
+
+<footer>EJB SOLUTIONS · Página de uso interno del área de soporte</footer>
+
+<script>
+  /* Acceso visual solamente: protege de miradas casuales, no de alguien que lea el código.
+     La seguridad real es la clave de cada paquete, que nunca se publica aquí. */
+  const ACCESO = { sal: "SR5KGXN4ZWPHQ4LK", hash: "bfa15f43112d7df3f4aa04571b94b388208ef85ba5476507bc80a78d1de65c28" };
+  async function sha256(texto) {
+    const datos = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return Array.from(new Uint8Array(datos), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  function mostrar() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("contenido").style.display = "block";
+  }
+  if (sessionStorage.getItem("ejb-acceso") === ACCESO.hash) mostrar();
+  document.getElementById("f-login").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const campo = document.getElementById("clave");
+    if (await sha256(ACCESO.sal + campo.value) === ACCESO.hash) {
+      sessionStorage.setItem("ejb-acceso", ACCESO.hash);
+      mostrar();
+    } else {
+      document.getElementById("error").textContent = "Clave incorrecta.";
+      campo.select();
+    }
+  });
+</script>
+</body>
+</html>
