@@ -44,12 +44,16 @@
   button:hover{background:#13497c}
   #error{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}
   #contenido{display:none}
+  .derecha{display:flex;align-items:center;gap:14px}
+  #salir{display:none;width:auto;margin:0;background:transparent;border:1px solid #8fa6bf;color:#fff;font-size:14px;padding:6px 14px;border-radius:6px;cursor:pointer}
+  #salir:hover{background:#1f3d61}
+  #aviso{color:var(--muted);font-size:14px;min-height:20px;margin-top:10px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 24px 32px}
   @media (max-width:600px){.downloads{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><b>EJB SOLUTIONS</b><span>Descargas de soporte</span></div></header>
+<header><div class="wrap"><b>EJB SOLUTIONS</b><div class="derecha"><span>Descargas de soporte</span><button id="salir" type="button" title="Cerrar sesión">Cerrar sesión</button></div></div></header>
 
 <main class="wrap">
   <section id="login" class="card" aria-labelledby="t-login">
@@ -59,16 +63,17 @@
       <input id="clave" type="password" autofocus>
       <button type="submit">Entrar</button>
       <div id="error" role="alert"></div>
+      <div id="aviso"></div>
     </form>
   </section>
 
   <div id="contenido">
     <section class="card">
       <h1>Instalar EJB en este equipo</h1>
-      <p class="muted">Instalador EJB 1.7.0 · Solo para instalaciones hechas por el técnico de EJB SOLUTIONS.</p>
+      <p class="muted">Instalador EJB 1.7.2 · Solo para instalaciones hechas por el técnico de EJB SOLUTIONS.</p>
       <a class="cta" href="MotorPortable_x86.exe" download>
         Descargar instalador EJB
-        <small>MotorPortable_x86.exe · 581 KB · sirve en cualquier Windows</small>
+        <small>MotorPortable_x86.exe · 587 KB · sirve en cualquier Windows</small>
       </a>
       <ol class="steps">
         <li><b>Ábralo</b> y acepte el permiso de administrador.</li>
@@ -78,8 +83,8 @@
       <p class="muted">Si Windows muestra “Windows protegió su PC”, pulse <b>Más información › Ejecutar de todas formas</b>. El instalador comprueba por sí mismo la firma y la integridad de lo que descarga.</p>
       <details>
         <summary class="muted">Otras descargas</summary>
-        <p class="muted">Versión 64 bits: <a href="MotorPortable_x64.exe" download>MotorPortable_x64.exe</a> (598 KB), solo para paquetes exportados para 64 bits. Para un paquete propio de un cliente, en el instalador use <b>Otras opciones › Descargar desde un enlace</b>.</p>
-        <p class="hash">SHA-256 x86: b09e135a28276cfac21a6a7af5fe3b261c93988b832195e485cf617eb2297466<br>SHA-256 x64: f5580cc998f32a5f7a43d8e62f99ed8e229e126fd1edd821d2fccb502740036a</p>
+        <p class="muted">Versión 64 bits: <a href="MotorPortable_x64.exe" download>MotorPortable_x64.exe</a> (604 KB), solo para paquetes exportados para 64 bits. Para un paquete propio de un cliente, en el instalador use <b>Otras opciones › Descargar desde un enlace</b>.</p>
+        <p class="hash">SHA-256 x86: bd38cada134ecd9678c4653895164e7c839d260a83ff72961b8f2ec7a2f61f15<br>SHA-256 x64: 69b94a36e06da87148a922b2f8e76b24880976d2024e904b6f8ed783618f732d</p>
       </details>
     </section>
 
@@ -99,21 +104,44 @@
 <script>
   /* Acceso visual solamente: protege de miradas casuales, no de alguien que lea el código.
      La seguridad real es la clave de cada paquete, que nunca se publica aquí. */
-  const ACCESO = { sal: "SR5KGXN4ZWPHQ4LK", hash: "bfa15f43112d7df3f4aa04571b94b388208ef85ba5476507bc80a78d1de65c28" };
+  const ACCESO = { sal: "4U7833ZTCPE8EGJ6", hash: "90d7a595cc8b0814321df885dbd2e519e7223eb10dda368ae7993f3322400b5c" };
   async function sha256(texto) {
     const datos = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
     return Array.from(new Uint8Array(datos), b => b.toString(16).padStart(2, "0")).join("");
   }
+  const LIMITE = 30 * 60 * 1000;   /* la sesión se cierra sola tras 30 minutos sin usar la página */
+  let ultimo = Date.now();
   function mostrar() {
     document.getElementById("login").style.display = "none";
     document.getElementById("contenido").style.display = "block";
+    document.getElementById("salir").style.display = "inline-block";
+    ultimo = Date.now();
   }
+  function cerrarSesion(motivo) {
+    sessionStorage.removeItem("ejb-acceso");
+    document.getElementById("contenido").style.display = "none";
+    document.getElementById("salir").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    const campo = document.getElementById("clave");
+    campo.value = "";
+    document.getElementById("error").textContent = "";
+    document.getElementById("aviso").textContent = motivo;
+    campo.focus();
+  }
+  document.getElementById("salir").addEventListener("click", () => cerrarSesion("Sesión cerrada."));
+  ["click", "keydown", "mousemove", "touchstart", "scroll"].forEach(ev =>
+    document.addEventListener(ev, () => { ultimo = Date.now(); }, { passive: true }));
+  setInterval(() => {
+    if (sessionStorage.getItem("ejb-acceso") && Date.now() - ultimo > LIMITE)
+      cerrarSesion("La sesión se cerró por inactividad. Ingrese la clave otra vez.");
+  }, 30000);
   if (sessionStorage.getItem("ejb-acceso") === ACCESO.hash) mostrar();
   document.getElementById("f-login").addEventListener("submit", async (e) => {
     e.preventDefault();
     const campo = document.getElementById("clave");
     if (await sha256(ACCESO.sal + campo.value) === ACCESO.hash) {
       sessionStorage.setItem("ejb-acceso", ACCESO.hash);
+      document.getElementById("aviso").textContent = "";
       mostrar();
     } else {
       document.getElementById("error").textContent = "Clave incorrecta.";
