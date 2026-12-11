@@ -23,6 +23,10 @@
   ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
   ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 46px}
   ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .cta{display:block;text-align:center;text-decoration:none;background:var(--green);color:#fff;font-size:20px;font-weight:600;padding:18px;border-radius:10px;margin:18px 0 22px}
+  .cta:hover,.cta:focus-visible{background:#0a5c48;outline:none;box-shadow:0 0 0 3px rgba(13,113,89,.25)}
+  .cta small{display:block;font-size:13px;font-weight:400;color:#d4ece4;margin-top:4px}
+  details{margin-top:6px}
   .downloads{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .dl{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:16px;transition:border-color .15s,box-shadow .15s}
   .dl:hover,.dl:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px rgba(25,86,145,.15);outline:none}
@@ -60,43 +64,33 @@
 
   <div id="contenido">
     <section class="card">
-      <h1>Instalación EJB en este equipo</h1>
-      <p class="muted">Motor Portable 1.6.0 · Solo para instalaciones hechas por el técnico de EJB SOLUTIONS.</p>
+      <h1>Instalar EJB en este equipo</h1>
+      <p class="muted">Instalador EJB 1.7.0 · Solo para instalaciones hechas por el técnico de EJB SOLUTIONS.</p>
+      <a class="cta" href="MotorPortable_x86.exe" download>
+        Descargar instalador EJB
+        <small>MotorPortable_x86.exe · 581 KB · sirve en cualquier Windows</small>
+      </a>
       <ol class="steps">
-        <li><b>Descargue el motor</b> que corresponde a este Windows (abajo). Si no sabe cuál, use el de 32 bits.</li>
-        <li><b>Ábralo</b> y elija <b>“Sí = Descargar desde un enlace”</b>. Pegue el enlace del paquete que le dio el técnico.</li>
-        <li><b>Pegue la clave</b> del paquete cuando se la pida. La clave la da el técnico por otro medio; no está en esta página.</li>
+        <li><b>Ábralo</b> y acepte el permiso de administrador.</li>
+        <li><b>Marque los módulos</b> que va a instalar (Contable, Planilla, EJBBD…) y pulse <b>Descargar</b>. Solo se baja lo marcado.</li>
+        <li><b>Pegue la clave</b> que le da el técnico. No está en esta página.</li>
       </ol>
-    </section>
-
-    <section class="card">
-      <h2>Motor Portable</h2>
-      <div class="downloads">
-        <a class="dl" href="MotorPortable_x64.exe" download>
-          <b>Windows 64 bits</b>
-          <small>MotorPortable_x64.exe · 582 KB</small>
-        </a>
-        <a class="dl" href="MotorPortable_x86.exe" download>
-          <b>Windows 32 bits</b>
-          <small>MotorPortable_x86.exe · 567 KB · sirve en cualquier Windows</small>
-        </a>
-      </div>
-      <p class="muted" style="margin-top:14px">¿32 o 64 bits? Tecla Windows + Pausa, o Configuración › Sistema › Acerca de › “Tipo de sistema”.</p>
-      <p class="muted">Si Windows muestra “Windows protegió su PC”, pulse <b>Más información › Ejecutar de todas formas</b>. El motor comprueba por sí mismo la firma y la integridad del paquete.</p>
+      <p class="muted">Si Windows muestra “Windows protegió su PC”, pulse <b>Más información › Ejecutar de todas formas</b>. El instalador comprueba por sí mismo la firma y la integridad de lo que descarga.</p>
       <details>
-        <summary class="muted">Huellas SHA-256 de los motores</summary>
-        <p class="hash">x64: 2dc589d4258855c76326609761e251c1e5f76eb4c40bdaf0148631c3c8110087<br>x86: a8b540035d884922a3feefc67c88114aac6ad771728bef15032e19b8a4fffc85</p>
+        <summary class="muted">Otras descargas</summary>
+        <p class="muted">Versión 64 bits: <a href="MotorPortable_x64.exe" download>MotorPortable_x64.exe</a> (598 KB), solo para paquetes exportados para 64 bits. Para un paquete propio de un cliente, en el instalador use <b>Otras opciones › Descargar desde un enlace</b>.</p>
+        <p class="hash">SHA-256 x86: b09e135a28276cfac21a6a7af5fe3b261c93988b832195e485cf617eb2297466<br>SHA-256 x64: f5580cc998f32a5f7a43d8e62f99ed8e229e126fd1edd821d2fccb502740036a</p>
       </details>
     </section>
 
     <section class="card">
       <h2>SQL Server y SSMS</h2>
-      <p>No van dentro del paquete: se descargan de Microsoft con el internet de este equipo. En el motor, el botón de SQL o SSMS abre la página oficial y después le deja elegir el instalador descargado.</p>
+      <p>SSMS no está en el catálogo: se descarga de Microsoft con el internet de este equipo. En el instalador, el botón de SSMS (o de SQL, si no lo marcó) abre la página oficial y después le deja elegir el instalador descargado.</p>
       <p><a href="https://www.microsoft.com/es-es/sql-server/sql-server-downloads" rel="noopener" target="_blank">Descargas oficiales de SQL Server</a> ·
          <a href="https://learn.microsoft.com/es-es/sql/ssms/download-sql-server-management-studio-ssms" rel="noopener" target="_blank">Descarga oficial de SSMS</a></p>
     </section>
 
-    <div class="note">Los paquetes están cifrados y firmados: sin la clave no se pueden abrir, y si alguien los modifica el motor los rechaza.</div>
+    <div class="note">Los módulos están cifrados y firmados: sin la clave no se pueden abrir, y si alguien los modifica el instalador los rechaza.</div>
   </div>
 </main>
 
